@@ -5,7 +5,7 @@ import {
   generateNanoBananaPrompt, 
   CameraAngle, 
   Lighting, 
-  Quality, 
+  Style, 
   Composition, 
   AspectRatio,
   GenerationMode 
@@ -79,16 +79,14 @@ function CustomDropdown<T extends string>({ label, value, options, onChange, dis
 }
 
 export default function Home() {
-  const [mode, setMode] = useState<GenerationMode>('text-to-image');
   const [subject, setSubject] = useState('');
   const [cameraAngle, setCameraAngle] = useState<CameraAngle>('정면 눈높이');
   const [lighting, setLighting] = useState<Lighting>('따스한 햇살');
-  const [quality, setQuality] = useState<Quality>('극사실주의 사진');
+  const [quality, setQuality] = useState<Style>('극사실주의 사진');
   const [composition, setComposition] = useState<Composition>('3분할 법칙');
   const [lensEffect, setLensEffect] = useState<LensEffect>('배경 흐림(보케)');
   const [atmosphere, setAtmosphere] = useState<Atmosphere>('차분하고 정적인');
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>('1:1');
-  const [strength, setStrength] = useState(0.5);
   const [generatedPrompt, setGeneratedPrompt] = useState('');
   
   // UI States
@@ -127,8 +125,7 @@ export default function Home() {
       lensEffect,
       atmosphere,
       aspectRatio,
-      mode,
-      strength,
+      mode: 'text-to-image',
     });
 
     setGeneratedPrompt(prompt);
@@ -140,7 +137,7 @@ export default function Home() {
         converted_prompt: prompt,
         style_tag: quality,
         status: 'completed',
-        generation_mode: mode,
+        generation_mode: 'text-to-image',
       });
       fetchHistory();
     } catch (e) {
